@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Coach Profile</h3>
+<form method="POST" class="bg-white p-4 rounded">
+    <div class="mb-3">
+        <label>Expertise</label>
+        <input type="text" class="form-control" name="expertise" value="{{ profile.expertise if profile else '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Bio</label>
+        <textarea class="form-control" name="bio">{{ profile.bio if profile else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label>Availability</label>
+        <textarea class="form-control" name="availability">{{ profile.availability if profile else '' }}</textarea>
+    </div>
+    <button class="btn btn-success">Save Changes</button>
+    <a href="{{ url_for('coach_dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

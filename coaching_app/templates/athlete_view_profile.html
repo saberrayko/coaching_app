@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3>My Athlete Profile</h3>
+    <div class="card p-3 shadow">
+        <p><strong>Name:</strong> {{ profile.name }}</p>
+        <p><strong>Email:</strong> {{ profile.email }}</p>
+        <p><strong>Age:</strong> {{ profile.age or "Not provided" }}</p>
+        <p><strong>Gender:</strong> {{ profile.gender or "Not provided" }}</p>
+        <p><strong>Fitness Level:</strong> {{ profile.fitness_level or "Not provided" }}</p>
+        <p><strong>Goals:</strong> {{ profile.goals or "Not provided" }}</p>
+        <p><strong>Preferred Sports:</strong> {{ profile.preferred_sports or "Not provided" }}</p>
+        <p><strong>Injury History:</strong> {{ profile.injury_history or "None" }}</p>
+        <a href="{{ url_for('athlete_profile') }}" class="btn btn-primary">Edit Profile</a>
+        <a href="{{ url_for('athlete_dashboard') }}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

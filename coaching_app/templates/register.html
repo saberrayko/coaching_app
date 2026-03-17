@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-12 col-md-5 mx-auto bg-white p-4 rounded shadow">
+    <h3 class="mb-3">Register as {{ role|capitalize }}</h3>
+    <form method="POST">
+        <input class="form-control mb-3" name="name" placeholder="Full Name" required>
+        <input class="form-control mb-3" name="email" type="email" placeholder="Email" required>
+        <input class="form-control mb-3" name="password" type="password" placeholder="Password" required>
+        <button class="btn btn-success w-100" type="submit">Create Account</button>
+    </form>
+</div>
+{% endblock %}
+

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Athlete Dashboard</h3>
+<a href="{{ url_for('athlete_feedback') }}" class="btn btn-info mb-3">
+    Feedback
+    {% if unread_feedback > 0 %}
+    <span class="badge bg-danger">{{ unread_feedback }}</span>
+    {% endif %}
+</a>
+
+<a href="{{ url_for('recommend_coaches') }}" class="btn btn-warning mb-3">
+    AI Coach Recommendations
+</a>
+
+<a href="{{ url_for('athlete_view_profile') }}" class="btn btn-outline-secondary mb-3">
+    View My Profile
+</a>
+<a href="{{ url_for('athlete_profile') }}" class="btn btn-outline-primary mb-3">
+    Edit Profile
+</a>
+<a href="{{ url_for('search_coaches') }}" class="btn btn-info mb-3">
+    Search for Coaches
+</a>
+
+<h5>Available Sessions</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Title</th><th>Coach</th><th>Date/Time</th><th>Price</th><th>Action</th></tr></thead>
+    <tbody>
+        {% for s in available %}
+        <tr>
+            <td>{{ s.title }}</td>
+            <td>{{ s.coach_name }}</td>
+            <td>{{ s.date_time }}</td>
+            <td>${{ '%.2f'|format(s.price or 0) }}</td>
+            <td>
+                <form method="POST" action="{{ url_for('athlete_book', session_id=s.session_id) }}">
+                    <button class="btn btn-sm btn-success">Book & Pay</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted">No sessions available.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<hr>
+
+<h5 class="mt-5">My Bookings</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Title</th><th>Coach</th><th>Date/Time</th><th>Status</th><th>Feedback</th></tr></thead>
+    <tbody>
+        {% for b in booked %}
+        <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.coach_name }}</td>
+            <td>{{ b.date_time }}</td>
+            <td>{{ b.status }}</td>
+            <td>
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('leave_feedback_athlete', session_id=b.session_id) }}">Leave Coach Feedback</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-muted">No bookings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

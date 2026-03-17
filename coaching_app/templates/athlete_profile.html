@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Athlete Profile</h3>
+<form method="POST" class="bg-white p-4 rounded">
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label>Age</label>
+            <input class="form-control" type="number" name="age" value="{{ profile.age if profile else '' }}">
+        </div>
+        <div class="col-md-4 mb-3">
+            <label>Gender</label>
+            <select class="form-select" name="gender">
+                <option value="">Select</option>
+                <option value="male" {% if profile and profile.gender=='male' %}selected{% endif %}>Male</option>
+                <option value="female" {% if profile and profile.gender=='female' %}selected{% endif %}>Female</option>
+                <option value="other" {% if profile and profile.gender=='other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+        <div class="col-md-4 mb-3">
+            <label>Fitness Level</label>
+            <select class="form-select" name="fitness_level">
+                {% for level in ['beginner','intermediate','advanced'] %}
+                <option value="{{ level }}" {% if profile and profile.fitness_level==level %}selected{% endif %}>{{ level|capitalize }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Goals</label>
+        <textarea class="form-control" name="goals">{{ profile.goals if profile else '' }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label>Preferred Sports (comma separated)</label>
+        <input class="form-control" name="preferred_sports" value="{{ profile.preferred_sports|join(', ') if profile and profile.preferred_sports else '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Injury History</label>
+        <textarea class="form-control" name="injury_history">{{ profile.injury_history if profile else '' }}</textarea>
+    </div>
+    <button class="btn btn-success">Save Changes</button>
+    <a href="{{ url_for('athlete_dashboard') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

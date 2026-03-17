@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Feedback from Athletes</h3>
+    <a href="{{ url_for('coach_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    {% if feedback %}
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Athlete</th>
+                <th>Session</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for f in feedback %}
+            <tr {% if not f.is_read %}class="table-warning" {% endif %}>
+                <td>{{ f.athlete_name }}</td>
+                <td>{{ f.session_title }}</td>
+                <td>{{ f.rating }}</td>
+                <td>{{ f.comment }}</td>
+                <td>{{ f.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No feedback yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

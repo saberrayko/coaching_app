@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Coach Dashboard</h3>
+<!-- Feedback button with unread count badge -->
+<a href="{{ url_for('coach_feedback') }}" class="btn btn-info mb-3">
+    Feedback
+    {% if unread_feedback > 0 %}
+    <span class="badge bg-danger">{{ unread_feedback }}</span>
+    {% endif %}
+</a>
+
+<!-- Button for creating Session -->
+<a class="btn btn-primary mb-3" href="{{ url_for('create_session') }}">+ Create Session</a>
+<!-- Button for viewing coach profile -->
+<a href="{{ url_for('coach_view_profile') }}" class="btn btn-outline-secondary mb-3">
+    View My Profile
+</a>
+<!-- Button for editing coach profile -->
+<a href="{{ url_for('coach_profile') }}" class="btn btn-outline-primary mb-3">
+    Edit Profile
+</a>
+<!-- Button for viewing athletes -->
+<a href="{{ url_for('coach_view_athletes') }}" class="btn btn-outline-success mb-3">
+    View Athletes
+</a>
+<!-- Viewing your created Sessions in the Coaches dashboard-->
+<h5>Your Sessions</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Title</th><th>Date/Time</th><th>Price</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for s in my_sessions %}
+        <tr>
+            <td>{{ s.title }}</td>
+            <td>{{ s.date_time }}</td>
+            <td>${{ '%.2f'|format(s.price or 0) }}</td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="{{ url_for('coach_edit_session', session_id=s.session_id) }}">Edit</a>
+                <a class="btn btn-sm btn-success" href="{{ url_for('leave_feedback_coach', session_id=s.session_id) }}">Leave Athlete Feedback</a>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted">No sessions yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<hr>
+
+<!-- Viewing your booked sessions by athletes -->
+<h5 class="mt-5">Booked Sessions</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Title</th><th>Date/Time</th><th>Status</th><th>Athlete</th></tr></thead>
+    <tbody>
+        {% for b in booked %}
+        <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.date_time }}</td>
+            <td>{{ b.status }}</td>
+            <td>{{ b.athlete_name }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted">No bookings yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

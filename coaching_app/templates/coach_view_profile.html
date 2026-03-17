@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3>My Coach Profile</h3>
+    <div class="card p-3 shadow">
+        <p><strong>Name:</strong> {{ profile.name }}</p>
+        <p><strong>Email:</strong> {{ profile.email }}</p>
+        <p><strong>Expertise:</strong> {{ profile.expertise or "Not provided" }}</p>
+        <p><strong>Bio:</strong> {{ profile.bio or "Not provided" }}</p>
+        <p><strong>Availability:</strong> {{ profile.availability or "Not provided" }}</p>
+        <a href="{{ url_for('coach_profile') }}" class="btn btn-primary">Edit Profile</a>
+        <a href="{{ url_for('coach_dashboard') }}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}

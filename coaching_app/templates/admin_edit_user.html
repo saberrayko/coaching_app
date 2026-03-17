@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Edit User</h2>
+
+<form method="POST" class="bg-white p-4 rounded shadow">
+
+    <h4>Basic Info</h4>
+    <div class="mb-3">
+        <label>Name</label>
+        <input class="form-control" name="name" value="{{ user.name }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control" name="email" value="{{ user.email }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Role</label>
+        <select class="form-select" name="role">
+            <option value="athlete" {% if user.role=='athlete' %}selected{% endif %}>Athlete</option>
+            <option value="coach" {% if user.role=='coach' %}selected{% endif %}>Coach</option>
+            <option value="admin" {% if user.role=='admin' %}selected{% endif %}>Admin</option>
+        </select>
+    </div>
+
+    <hr>
+
+    <!-- ============================= -->
+    <!-- Athlete Profile Fields -->
+    <!-- ============================= -->
+    {% if user.role == "athlete" %}
+    <h4>Athlete Profile</h4>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label>Age</label>
+            <input class="form-control" type="number" name="age" value="{{ profile.age if profile else '' }}">
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label>Gender</label>
+            <select class="form-select" name="gender">
+                <option value="">Select</option>
+                <option value="male" {% if profile and profile.gender=='male' %}selected{% endif %}>Male</option>
+                <option value="female" {% if profile and profile.gender=='female' %}selected{% endif %}>Female</option>
+                <option value="other" {% if profile and profile.gender=='other' %}selected{% endif %}>Other</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label>Fitness Level</label>
+            <select class="form-select" name="fitness_level">
+                {% for lvl in ["beginner", "intermediate", "advanced"] %}
+                <option value="{{ lvl }}" {% if profile and profile.fitness_level==lvl %}selected{% endif %}>
+                    {{ lvl|capitalize }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Goals</label>
+        <textarea class="form-control" name="goals">{{ profile.goals if profile else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Preferred Sports (comma separated)</label>
+        <input class="form-control" name="preferred_sports"
+               value="{{ profile.preferred_sports|join(', ') if profile and profile.preferred_sports else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Injury History</label>
+        <textarea class="form-control" name="injury_history">{{ profile.injury_history if profile else '' }}</textarea>
+    </div>
+    {% endif %}
+
+    <!-- ============================= -->
+    <!-- Coach Profile Fields -->
+    <!-- ============================= -->
+    {% if user.role == "coach" %}
+    <h4>Coach Profile</h4>
+
+    <div class="mb-3">
+        <label>Expertise</label>
+        <input class="form-control" name="expertise" value="{{ profile.expertise if profile else '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label>Bio</label>
+        <textarea class="form-control" name="bio">{{ profile.bio if profile else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Availability</label>
+        <textarea class="form-control" name="availability">{{ profile.availability if profile else '' }}</textarea>
+    </div>
+
+    {% endif %}
+
+    <button class="btn btn-success mt-3">Save Changes</button>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mt-3">Cancel</a>
+
+</form>
+
+{% endblock %}

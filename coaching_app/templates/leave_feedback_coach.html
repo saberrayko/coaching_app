@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Leave Athlete Feedback</h3>
+<p>Session: <strong>{{ title }}</strong></p>
+<form method="POST" class="bg-white p-3 rounded">
+    <div class="mb-3">
+        <label>Rating (1-5)</label>
+        <input class="form-control" type="number" name="rating" min="1" max="5" required>
+    </div>
+    <div class="mb-3">
+        <label>Comment</label>
+        <textarea class="form-control" name="comment"></textarea>
+    </div>
+    <button class="btn btn-success">Submit Feedback</button>
+    <a class="btn btn-secondary" href="{{ url_for('coach_dashboard') }}">Cancel</a>
+</form>
+{% endblock %}

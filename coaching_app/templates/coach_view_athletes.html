@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Athletes Directory</h3>
+    <a href="{{ url_for('coach_dashboard') }}" class="btn btn-secondary mb-3">Back to Dashboard</a>
+
+    <!-- Search and Filter Bar -->
+    <form method="POST" class="row g-2 mb-4">
+        <div class="col-md-6">
+            <input type="text" name="search" class="form-control" placeholder="Search by name, sport, or goal..."
+                   value="{{ search_term or '' }}">
+        </div>
+        <div class="col-md-3">
+            <select name="fitness_level" class="form-select">
+                <option value="all" {% if not filter_level or filter_level=='all' %}selected{% endif %}>All Levels</option>
+                <option value="beginner" {% if filter_level=='beginner' %}selected{% endif %}>Beginner</option>
+                <option value="intermediate" {% if filter_level=='intermediate' %}selected{% endif %}>Intermediate</option>
+                <option value="advanced" {% if filter_level=='advanced' %}selected{% endif %}>Advanced</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+    </form>
+
+    <!-- Results Table -->
+    {% if athletes %}
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Fitness Level</th>
+                <th>Goals</th>
+                <th>Preferred Sports</th>
+                <th>Injury History</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in athletes %}
+            <tr>
+                <td>{{ a.name }}</td>
+                <td>{{ a.email }}</td>
+                <td>{{ a.age or "N/A" }}</td>
+                <td>{{ a.gender or "N/A" }}</td>
+                <td>{{ a.fitness_level or "N/A" }}</td>
+                <td>{{ a.goals or "None" }}</td>
+                <td>
+                    {% if a.preferred_sports %}
+                    {{ a.preferred_sports | join(', ') if a.preferred_sports is sequence else a.preferred_sports }}
+                    {% else %}
+                    N/A
+                    {% endif %}
+                </td>
+                <td>{{ a.injury_history or "None" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="text-muted">No athletes found matching your search.</p>
+    {% endif %}
+</div>
+{% endblock %}

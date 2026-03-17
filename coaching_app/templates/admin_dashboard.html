@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Admin Dashboard</h3>
+
+<h5 class="mt-4">Users</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+            <td>
+                <a class="btn btn-sm btn-primary" href="{{ url_for('admin_edit_user', user_id=u.user_id) }}">Edit</a>
+                <form class="d-inline" method="POST" action="{{ url_for('admin_delete_user', user_id=u.user_id) }}" onsubmit="return confirm('Delete user?');">
+                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h5 class="mt-5">All Sessions</h5>
+<table class="table table-bordered bg-white">
+    <thead><tr><th>Title</th><th>Coach</th><th>Date/Time</th><th>Price</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for s in sessions %}
+        <tr>
+            <td>{{ s.title }}</td>
+            <td>{{ s.coach_name }}</td>
+            <td>{{ s.date_time }}</td>
+            <td>${{ '%.2f'|format(s.price) }}</td>
+            <td>
+                <a class="btn btn-sm btn-warning" href="{{ url_for('admin_edit_session', session_id=s.session_id) }}">Edit</a>
+                <form class="d-inline" method="POST" action="{{ url_for('admin_delete_session', session_id=s.session_id) }}" onsubmit="return confirm('Delete session?');">
+                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

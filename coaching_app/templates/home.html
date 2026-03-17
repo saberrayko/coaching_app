@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="text-center">
+    <h1 class="mb-3">Welcome to NxtLvL Coaching</h1>
+    <div class="d-grid gap-3 col-6 mx-auto">
+        <a class="btn btn-success btn-lg" href="{{ url_for('register_choice') }}">Register (Choose Role)</a>
+        <a class="btn btn-primary btn-lg" href="{{ url_for('login', role='athlete') }}">Athlete Login</a>
+        <a class="btn btn-warning btn-lg" href="{{ url_for('login', role='coach') }}">Coach Login</a>
+        <a class="btn btn-dark" href="{{ url_for('login', role='admin') }}">Admin Login</a>
+    </div>
+</div>
+{% endblock %}

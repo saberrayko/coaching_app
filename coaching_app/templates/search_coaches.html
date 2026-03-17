@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3>Search Coaches</h3>
+
+    <form method="POST" class="d-flex mb-3">
+        <input type="text" name="search" class="form-control me-2" placeholder="Search by name or expertise..." required>
+        <button class="btn btn-primary">Search</button>
+    </form>
+
+    {% if coaches %}
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Expertise</th>
+                <th>Bio</th>
+                <th>Availability</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for coach in coaches %}
+            <tr>
+                <td>{{ coach.name }}</td>
+                <td>{{ coach.expertise or "Not specified" }}</td>
+                <td>{{ coach.bio or "No bio available" }}</td
+                <td>{{ coach.availability or "Not provided" }}</td>
+                <td>
+                    <a href="{{ url_for('athlete_dashboard') }}" class="btn btn-success btn-sm">Book Session</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    {% if request.method == 'POST' %}
+    <p class="text-muted">No coaches found.</p>
+    {% endif %}
+    {% endif %}
+
+    <a href="{{ url_for('athlete_dashboard') }}" class="btn btn-secondary mt-3"> Back to Dashboard</a>
+</div>
+{% endblock %}
